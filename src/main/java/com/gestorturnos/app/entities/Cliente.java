@@ -36,6 +36,11 @@ public class Cliente implements Serializable {
 	@Column(nullable = false, length = 80)
 	private String apellido;
 
+	@NotEmpty(message = "El DNI es obligatorio")
+	@Size(max = 20, message = "El DNI no puede superar los 20 caracteres")
+	@Column(nullable = false, unique = true, length = 20)
+	private String dni;
+
 	@NotEmpty(message = "El email es obligatorio")
 	@Email(message = "Debe ingresar un email válido")
 	@Size(max = 120, message = "El email no puede superar los 120 caracteres")
@@ -57,11 +62,12 @@ public class Cliente implements Serializable {
 	public Cliente() {
 	}
 
-	public Cliente(Long id, String nombre, String apellido, String email, String telefono, String foto,
+	public Cliente(Long id, String nombre, String apellido, String dni, String email, String telefono, String foto,
 			LocalDate createAt) {
 		this.id = id;
 		this.nombre = nombre;
 		this.apellido = apellido;
+		this.dni = dni;
 		this.email = email;
 		this.telefono = telefono;
 		this.foto = foto;
@@ -97,6 +103,14 @@ public class Cliente implements Serializable {
 
 	public void setApellido(String apellido) {
 		this.apellido = apellido;
+	}
+
+	public String getDni() {
+		return dni;
+	}
+
+	public void setDni(String dni) {
+		this.dni = dni;
 	}
 
 	public String getEmail() {
