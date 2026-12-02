@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" xmlns:th="http://www.thymeleaf.org"
+	th:fragment="layout(titulo, contenido)">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title th:text="${titulo} + ' | Gestor de Turnos'">Gestor de Turnos</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+	<link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+	<header>
+		<nav class="navbar clinic-navbar" role="navigation" aria-label="main navigation">
+			<div class="container">
+				<div class="navbar-brand">
+					<a class="navbar-item clinic-brand" th:href="@{/}">
+						CONSULTORIO | GESTOR DE TURNOS
+					</a>
+					<a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false"
+						data-target="clinicNavbarMenu">
+						<span aria-hidden="true"></span>
+						<span aria-hidden="true"></span>
+						<span aria-hidden="true"></span>
+						<span aria-hidden="true"></span>
+					</a>
+				</div>
+
+				<div id="clinicNavbarMenu" class="navbar-menu">
+					<div class="navbar-start">
+						<a class="navbar-item" th:href="@{/}">Inicio</a>
+						<a class="navbar-item" th:href="@{/turnos}">Turnos</a>
+						<a class="navbar-item" th:href="@{/clientes}">Clientes</a>
+						<a class="navbar-item" th:href="@{/profesionales}">Profesionales</a>
+						<a class="navbar-item" th:href="@{/especialidades}">Especialidades</a>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main class="clinic-main">
+		<div class="container">
+			<div th:if="${success != null}" class="notification is-success is-light mb-4">
+				<p th:text="${success}"></p>
+			</div>
+			<div th:if="${error != null}" class="notification is-danger is-light mb-4">
+				<p th:text="${error}"></p>
+			</div>
+			<div th:if="${warning != null}" class="notification is-warning is-light mb-4">
+				<p th:text="${warning}"></p>
+			</div>
+			<div th:if="${info != null}" class="notification is-info is-light mb-4">
+				<p th:text="${info}"></p>
+			</div>
+
+			<th:block th:replace="${contenido}"></th:block>
+		</div>
+	</main>
+
+	<footer class="clinic-footer">
+		<div class="container has-text-centered">
+			<p>Gestor de Turnos &mdash; Sistema de Administración de Consultorio</p>
+		</div>
+	</footer>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const burgers = document.querySelectorAll('.navbar-burger');
+			burgers.forEach(burger => {
+				burger.addEventListener('click', () => {
+					const target = document.getElementById(burger.dataset.target);
+					burger.classList.toggle('is-active');
+					if (target) {
+						target.classList.toggle('is-active');
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

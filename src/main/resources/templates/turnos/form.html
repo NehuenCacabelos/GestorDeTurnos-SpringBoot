@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout(${titulo}, ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<h1 class="title is-4 mb-0" th:text="${titulo}">Turno</h1>
+			<a class="button is-light" th:href="@{/turnos}">Volver a la agenda</a>
+		</div>
+
+		<div th:if="${#lists.isEmpty(clientes) or #lists.isEmpty(profesionales)}"
+			class="notification is-warning is-light mb-4" style="max-width: 780px;">
+			Para asignar un turno debés contar con al menos un
+			<a th:href="@{/clientes/nuevo}" class="has-text-weight-bold">cliente</a> y un
+			<a th:href="@{/profesionales/nuevo}" class="has-text-weight-bold">profesional</a> registrados.
+		</div>
+
+		<div class="box" style="max-width: 780px;">
+			<form th:action="@{/turnos/guardar}" th:object="${turno}" method="post">
+				<input type="hidden" th:field="*{id}">
+
+				<div class="columns">
+					<div class="column is-6">
+						<div class="field">
+							<label class="label" for="cliente">Cliente *</label>
+							<div class="control">
+								<div class="select is-fullwidth"
+									th:classappend="${#fields.hasErrors('cliente')} ? 'is-danger' : ''">
+									<select id="cliente" th:field="*{cliente}">
+										<option value="">-- Seleccione un cliente --</option>
+										<option th:each="cli : ${clientes}" th:value="${cli.id}"
+											th:text="${cli.apellido + ', ' + cli.nombre + ' (DNI ' + cli.dni + ')'}">
+											Cliente
+										</option>
+									</select>
+								</div>
+							</div>
+							<p class="help is-danger" th:if="${#fields.hasErrors('cliente')}" th:errors="*{cliente}"></p>
+						</div>
+					</div>
+
+					<div class="column is-6">
+						<div class="field">
+							<label class="label" for="profesional">Profesional *</label>
+							<div class="control">
+								<div class="select is-fullwidth"
+									th:classappend="${#fields.hasErrors('profesional')} ? 'is-danger' : ''">
+									<select id="profesional" th:field="*{profesional}">
+										<option value="">-- Seleccione un profesional --</option>
+										<option th:each="prof : ${profesionales}" th:value="${prof.id}"
+											th:text="${prof.apellido + ', ' + prof.nombre + ' - ' + prof.especialidad.nombre}">
+											Profesional
+										</option>
+									</select>
+								</div>
+							</div>
+							<p class="help is-danger" th:if="${#fields.hasErrors('profesional')}"
+								th:errors="*{profesional}"></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="columns">
+					<div class="column is-4">
+						<div class="field">
+							<label class="label" for="fecha">Fecha *</label>
+							<div class="control">
+								<input id="fecha" class="input" type="date" th:field="*{fecha}"
+									th:classappend="${#fields.hasErrors('fecha')} ? 'is-danger' : ''">
+							</div>
+							<p class="help is-danger" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></p>
+						</div>
+					</div>
+
+					<div class="column is-4">
+						<div class="field">
+							<label class="label" for="hora">Hora *</label>
+							<div class="control">
+								<input id="hora" class="input" type="time" th:field="*{hora}"
+									th:classappend="${#fields.hasErrors('hora')} ? 'is-danger' : ''">
+							</div>
+							<p class="help is-danger" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}"></p>
+						</div>
+					</div>
+
+					<div class="column is-4">
+						<div class="field">
+							<label class="label" for="estado">Estado *</label>
+							<div class="control">
+								<div class="select is-fullwidth"
+									th:classappend="${#fields.hasErrors('estado')} ? 'is-danger' : ''">
+									<select id="estado" th:field="*{estado}">
+										<option th:each="est : ${estados}" th:value="${est}" th:text="${est}">PENDIENTE</option>
+									</select>
+								</div>
+							</div>
+							<p class="help is-danger" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="field">
+					<label class="label" for="observaciones">Observaciones</label>
+					<div class="control">
+						<textarea id="observaciones" class="textarea" rows="3" th:field="*{observaciones}"
+							th:classappend="${#fields.hasErrors('observaciones')} ? 'is-danger' : ''"
+							placeholder="Motivo de consulta o indicaciones (opcional)"></textarea>
+					</div>
+					<p class="help is-danger" th:if="${#fields.hasErrors('observaciones')}"
+						th:errors="*{observaciones}"></p>
+				</div>
+
+				<div class="field is-grouped mt-5">
+					<div class="control">
+						<button type="submit" class="button is-clinic">Guardar</button>
+					</div>
+					<div class="control">
+						<a class="button is-light" th:href="@{/turnos}">Cancelar</a>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+</body>
+</html>

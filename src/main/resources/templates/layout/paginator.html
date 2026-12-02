@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+	<div th:fragment="paginator(page, baseUrl)" th:if="${page != null and page.totalPages > 0}"
+		class="mt-4 pt-3 is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+		style="gap: 0.75rem; border-top: 1px solid var(--clinic-border);">
+
+		<p class="is-size-7 has-text-grey">
+			Página <strong th:text="${page.number + 1}">1</strong> de
+			<strong th:text="${page.totalPages}">1</strong>
+			(<span th:text="${page.totalElements}">0</span> registros)
+		</p>
+
+		<nav class="pagination is-small" role="navigation" aria-label="pagination"
+			th:if="${page.totalPages > 1}">
+			<a class="pagination-previous"
+				th:if="${page.hasPrevious()}"
+				th:href="@{${baseUrl}(page=${page.number - 1})}">Anterior</a>
+			<span class="pagination-previous is-disabled" th:unless="${page.hasPrevious()}">Anterior</span>
+
+			<a class="pagination-next"
+				th:if="${page.hasNext()}"
+				th:href="@{${baseUrl}(page=${page.number + 1})}">Siguiente</a>
+			<span class="pagination-next is-disabled" th:unless="${page.hasNext()}">Siguiente</span>
+
+			<ul class="pagination-list">
+				<li th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}">
+					<a class="pagination-link"
+						th:classappend="${i == page.number} ? 'is-current' : ''"
+						th:href="@{${baseUrl}(page=${i})}"
+						th:text="${i + 1}">1</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</body>
+</html>

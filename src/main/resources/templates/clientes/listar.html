@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Clientes', ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<div>
+				<h1 class="title is-4 mb-1">Clientes</h1>
+				<p class="subtitle is-6 has-text-grey mb-0">Padrón de pacientes y búsqueda por DNI o apellido</p>
+			</div>
+			<a class="button is-clinic" th:href="@{/clientes/nuevo}">+ Nuevo Cliente</a>
+		</div>
+
+		<div class="box mb-4">
+			<form th:action="@{/clientes}" method="get">
+				<div class="columns is-vcentered is-variable is-2">
+					<div class="column is-3">
+						<div class="select is-fullwidth">
+							<select name="criterio" aria-label="Criterio de búsqueda">
+								<option value="dni" th:selected="${criterio == 'dni'}">Buscar por DNI</option>
+								<option value="nombre" th:selected="${criterio == 'nombre'}">Buscar por Nombre / Apellido</option>
+							</select>
+						</div>
+					</div>
+					<div class="column is-6">
+						<input class="input" type="text" name="q" th:value="${q}"
+							placeholder="Ingresá DNI, nombre o apellido...">
+					</div>
+					<div class="column is-3">
+						<div class="buttons">
+							<button type="submit" class="button is-clinic">Buscar</button>
+							<a th:if="${!#strings.isEmpty(q)}" class="button is-light" th:href="@{/clientes}">Limpiar</a>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+		<div class="box">
+			<div th:if="${clientes.empty}" class="has-text-centered py-5 has-text-grey">
+				No se encontraron clientes con el criterio indicado.
+			</div>
+
+			<div class="table-container" th:unless="${clientes.empty}">
+				<table class="table is-fullwidth is-hoverable is-striped">
+					<thead>
+						<tr>
+							<th>Foto</th>
+							<th>DNI</th>
+							<th>Apellido y Nombre</th>
+							<th>Email</th>
+							<th>Teléfono</th>
+							<th class="has-text-right">Acciones</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="cli : ${clientes.content}">
+							<td>
+								<img th:if="${!#strings.isEmpty(cli.foto)}"
+									th:src="@{'/uploads/' + ${cli.foto}}"
+									alt="Foto cliente" class="clinic-avatar">
+								<span th:if="${#strings.isEmpty(cli.foto)}"
+									class="tag is-light">Sin foto</span>
+							</td>
+							<td class="has-text-weight-semibold" th:text="${cli.dni}">30123456</td>
+							<td>
+								<a th:href="@{/clientes/ver/{id}(id=${cli.id})}"
+									class="has-text-weight-semibold"
+									th:text="${cli.apellido + ', ' + cli.nombre}">García, Juan</a>
+							</td>
+							<td th:text="${cli.email}">juan@mail.com</td>
+							<td th:text="${cli.telefono}">1122334455</td>
+							<td class="has-text-right">
+								<div class="buttons is-right are-small">
+									<a class="button is-light" th:href="@{/clientes/ver/{id}(id=${cli.id})}">Ver</a>
+									<a class="button is-light" th:href="@{/clientes/editar/{id}(id=${cli.id})}">Editar</a>
+									<form th:action="@{/clientes/eliminar/{id}(id=${cli.id})}" method="post"
+										onsubmit="return confirm('¿Seguro que deseás eliminar este cliente?');">
+										<button type="submit" class="button is-danger is-light">Eliminar</button>
+									</form>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div th:replace="~{layout/paginator :: paginator(${clientes}, ${baseUrl})}"></div>
+		</div>
+	</section>
+</body>
+</html>

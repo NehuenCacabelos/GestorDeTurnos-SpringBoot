@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout(${titulo}, ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<h1 class="title is-4 mb-0" th:text="${titulo}">Especialidad</h1>
+			<a class="button is-light" th:href="@{/especialidades}">Volver al listado</a>
+		</div>
+
+		<div class="box" style="max-width: 680px;">
+			<form th:action="@{/especialidades/guardar}" th:object="${especialidad}" method="post">
+				<input type="hidden" th:field="*{id}">
+
+				<div class="field">
+					<label class="label" for="nombre">Nombre *</label>
+					<div class="control">
+						<input id="nombre" class="input" type="text" th:field="*{nombre}"
+							th:classappend="${#fields.hasErrors('nombre')} ? 'is-danger' : ''"
+							placeholder="Ej: Cardiología">
+					</div>
+					<p class="help is-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+				</div>
+
+				<div class="field">
+					<label class="label" for="descripcion">Descripción</label>
+					<div class="control">
+						<textarea id="descripcion" class="textarea" rows="3" th:field="*{descripcion}"
+							th:classappend="${#fields.hasErrors('descripcion')} ? 'is-danger' : ''"
+							placeholder="Breve detalle de la especialidad (opcional)"></textarea>
+					</div>
+					<p class="help is-danger" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></p>
+				</div>
+
+				<div class="field is-grouped mt-5">
+					<div class="control">
+						<button type="submit" class="button is-clinic">Guardar</button>
+					</div>
+					<div class="control">
+						<a class="button is-light" th:href="@{/especialidades}">Cancelar</a>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+</body>
+</html>

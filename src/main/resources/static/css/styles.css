@@ -1,0 +1,187 @@
+:root {
+	--clinic-primary: #0f766e;
+	--clinic-primary-dark: #0b5c56;
+	--clinic-primary-soft: #e6f4f2;
+	--clinic-bg: #f4f7f8;
+	--clinic-surface: #ffffff;
+	--clinic-border: #d4e0e4;
+	--clinic-text: #162b32;
+	--clinic-muted: #556c74;
+
+	--bulma-primary-h: 175deg;
+	--bulma-primary-s: 77%;
+	--bulma-primary-l: 26%;
+	--bulma-link-h: 175deg;
+	--bulma-link-s: 77%;
+	--bulma-link-l: 26%;
+	--bulma-radius-small: 0px;
+	--bulma-radius: 0px;
+	--bulma-radius-medium: 0px;
+	--bulma-radius-large: 0px;
+	--bulma-radius-rounded: 0px;
+	--bulma-control-radius: 0px;
+	--bulma-control-radius-small: 0px;
+	--bulma-body-background-color: var(--clinic-bg);
+	--bulma-body-color: var(--clinic-text);
+}
+
+html,
+body {
+	min-height: 100vh;
+	background-color: var(--clinic-bg);
+	color: var(--clinic-text);
+	font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+}
+
+main.clinic-main {
+	flex: 1 0 auto;
+	padding: 2rem 1rem 3rem;
+}
+
+/* Estética cuadrada sin redondeo en componentes */
+.box,
+.card,
+.button,
+.input,
+.textarea,
+.select select,
+.notification,
+.tag,
+.message,
+.table,
+.pagination-link,
+.pagination-previous,
+.pagination-next,
+.clinic-avatar,
+.clinic-panel {
+	border-radius: 0 !important;
+}
+
+.navbar.clinic-navbar {
+	background-color: var(--clinic-surface);
+	border-bottom: 2px solid var(--clinic-primary);
+	box-shadow: none;
+}
+
+.clinic-brand {
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--clinic-primary) !important;
+}
+
+.clinic-navbar .navbar-item {
+	color: var(--clinic-text);
+	font-weight: 500;
+}
+
+.clinic-navbar .navbar-item:hover {
+	background-color: var(--clinic-primary-soft);
+	color: var(--clinic-primary-dark);
+}
+
+.box,
+.card {
+	background-color: var(--clinic-surface);
+	border: 1px solid var(--clinic-border);
+	box-shadow: none;
+}
+
+.clinic-header {
+	border-bottom: 1px solid var(--clinic-border);
+	padding-bottom: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.clinic-stat-card {
+	border-top: 3px solid var(--clinic-primary);
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.clinic-stat-number {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--clinic-primary);
+	line-height: 1.1;
+}
+
+.table thead th {
+	background-color: #eef4f5;
+	color: var(--clinic-text);
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	border-bottom: 2px solid var(--clinic-border);
+}
+
+.table td,
+.table th {
+	vertical-align: middle;
+	border-color: var(--clinic-border);
+}
+
+.button.is-clinic {
+	background-color: var(--clinic-primary);
+	border-color: var(--clinic-primary);
+	color: #ffffff;
+}
+
+.button.is-clinic:hover {
+	background-color: var(--clinic-primary-dark);
+	border-color: var(--clinic-primary-dark);
+	color: #ffffff;
+}
+
+.input,
+.textarea,
+.select select {
+	border-color: var(--clinic-border);
+	box-shadow: none;
+}
+
+.input:focus,
+.textarea:focus,
+.select select:focus {
+	border-color: var(--clinic-primary);
+	box-shadow: 0 0 0 1px var(--clinic-primary);
+}
+
+.notification {
+	border-left: 4px solid currentColor;
+}
+
+.pagination-link.is-current {
+	background-color: var(--clinic-primary);
+	border-color: var(--clinic-primary);
+	color: #ffffff;
+}
+
+.clinic-avatar {
+	width: 44px;
+	height: 44px;
+	object-fit: cover;
+	border: 1px solid var(--clinic-border);
+	display: block;
+}
+
+.clinic-avatar-lg {
+	width: 140px;
+	height: 140px;
+	object-fit: cover;
+	border: 1px solid var(--clinic-border);
+}
+
+.clinic-footer {
+	background-color: var(--clinic-surface);
+	border-top: 1px solid var(--clinic-border);
+	padding: 1.25rem 1.5rem;
+	color: var(--clinic-muted);
+	font-size: 0.875rem;
+}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Página No Encontrada', ~{::section})}">
+<body>
+	<section>
+		<div class="box" style="max-width: 600px; margin: 2rem auto;">
+			<h1 class="title is-4">404 &mdash; Recurso No Encontrado</h1>
+			<p class="mb-4">La página o registro que estás buscando no existe o fue movido.</p>
+			<a class="button is-clinic" th:href="@{/}">Volver al inicio</a>
+		</div>
+	</section>
+</body>
+</html>

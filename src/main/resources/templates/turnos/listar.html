@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Turnos', ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<div>
+				<h1 class="title is-4 mb-1">Agenda de Turnos</h1>
+				<p class="subtitle is-6 has-text-grey mb-0">Control de horarios, pacientes y estados</p>
+			</div>
+			<a class="button is-clinic" th:href="@{/turnos/nuevo}">+ Nuevo Turno</a>
+		</div>
+
+		<div class="box mb-4">
+			<form th:action="@{/turnos}" method="get">
+				<div class="columns is-multiline is-variable is-2 is-vcentered">
+					<div class="column is-2">
+						<label class="label is-size-7 mb-1">Estado</label>
+						<div class="select is-fullwidth is-small">
+							<select name="estado">
+								<option value="">Todos</option>
+								<option th:each="est : ${estados}" th:value="${est}" th:text="${est}"
+									th:selected="${estado != null and estado == est}">PENDIENTE</option>
+							</select>
+						</div>
+					</div>
+					<div class="column is-2">
+						<label class="label is-size-7 mb-1">Fecha</label>
+						<input class="input is-small" type="date" name="fecha" th:value="${fecha}">
+					</div>
+					<div class="column is-3">
+						<label class="label is-size-7 mb-1">Profesional</label>
+						<div class="select is-fullwidth is-small">
+							<select name="profesionalId">
+								<option value="">Todos</option>
+								<option th:each="prof : ${profesionales}" th:value="${prof.id}"
+									th:text="${prof.apellido + ', ' + prof.nombre}"
+									th:selected="${profesionalId != null and profesionalId == prof.id}">Profesional</option>
+							</select>
+						</div>
+					</div>
+					<div class="column is-3">
+						<label class="label is-size-7 mb-1">Cliente</label>
+						<div class="select is-fullwidth is-small">
+							<select name="clienteId">
+								<option value="">Todos</option>
+								<option th:each="cli : ${clientes}" th:value="${cli.id}"
+									th:text="${cli.apellido + ', ' + cli.nombre + ' (' + cli.dni + ')'}"
+									th:selected="${clienteId != null and clienteId == cli.id}">Cliente</option>
+							</select>
+						</div>
+					</div>
+					<div class="column is-2">
+						<label class="label is-size-7 mb-1">&nbsp;</label>
+						<div class="buttons are-small">
+							<button type="submit" class="button is-clinic">Filtrar</button>
+							<a th:if="${estado != null or fecha != null or profesionalId != null or clienteId != null}"
+								class="button is-light" th:href="@{/turnos}">Limpiar</a>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+		<div class="box">
+			<div th:if="${turnos.empty}" class="has-text-centered py-5 has-text-grey">
+				No hay turnos registrados para el filtro seleccionado.
+			</div>
+
+			<div class="table-container" th:unless="${turnos.empty}">
+				<table class="table is-fullwidth is-hoverable is-striped">
+					<thead>
+						<tr>
+							<th>Fecha</th>
+							<th>Hora</th>
+							<th>Cliente</th>
+							<th>Profesional</th>
+							<th>Especialidad</th>
+							<th>Estado</th>
+							<th class="has-text-right">Acciones</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="t : ${turnos.content}">
+							<td class="has-text-weight-semibold"
+								th:text="${#temporals.format(t.fecha, 'dd/MM/yyyy')}">01/01/2026</td>
+							<td th:text="${#temporals.format(t.hora, 'HH:mm')}">09:00</td>
+							<td>
+								<a th:if="${t.cliente != null}"
+									th:href="@{/clientes/ver/{id}(id=${t.cliente.id})}"
+									th:text="${t.cliente.apellido + ', ' + t.cliente.nombre + ' (DNI ' + t.cliente.dni + ')'}">
+									Cliente
+								</a>
+							</td>
+							<td th:text="${t.profesional != null ? t.profesional.apellido + ', ' + t.profesional.nombre : '-'}">
+								Profesional
+							</td>
+							<td th:text="${t.profesional != null and t.profesional.especialidad != null ? t.profesional.especialidad.nombre : '-'}">
+								Especialidad
+							</td>
+							<td>
+								<span class="tag"
+									th:classappend="${t.estado.name() == 'PENDIENTE'} ? 'is-warning is-light' : (${t.estado.name() == 'ATENDIDO'} ? 'is-success is-light' : 'is-danger is-light')"
+									th:text="${t.estado}">PENDIENTE</span>
+							</td>
+							<td class="has-text-right">
+								<div class="buttons is-right are-small">
+									<form th:if="${t.estado.name() == 'PENDIENTE'}"
+										th:action="@{/turnos/{id}/estado(id=${t.id})}" method="post">
+										<input type="hidden" name="estado" value="ATENDIDO">
+										<button type="submit" class="button is-success is-light">Atender</button>
+									</form>
+									<form th:if="${t.estado.name() == 'PENDIENTE'}"
+										th:action="@{/turnos/{id}/estado(id=${t.id})}" method="post"
+										onsubmit="return confirm('¿Cancelar este turno?');">
+										<input type="hidden" name="estado" value="CANCELADO">
+										<button type="submit" class="button is-warning is-light">Cancelar</button>
+									</form>
+									<a class="button is-light" th:href="@{/turnos/editar/{id}(id=${t.id})}">Editar</a>
+									<form th:action="@{/turnos/eliminar/{id}(id=${t.id})}" method="post"
+										onsubmit="return confirm('¿Seguro que deseás eliminar este turno?');">
+										<button type="submit" class="button is-danger is-light">Eliminar</button>
+									</form>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div th:replace="~{layout/paginator :: paginator(${turnos}, ${baseUrl})}"></div>
+		</div>
+	</section>
+</body>
+</html>

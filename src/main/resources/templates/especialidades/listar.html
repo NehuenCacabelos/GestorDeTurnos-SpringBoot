@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Especialidades', ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<div>
+				<h1 class="title is-4 mb-1">Especialidades</h1>
+				<p class="subtitle is-6 has-text-grey mb-0">Áreas médicas disponibles en el consultorio</p>
+			</div>
+			<a class="button is-clinic" th:href="@{/especialidades/nuevo}">+ Nueva Especialidad</a>
+		</div>
+
+		<div class="box">
+			<div th:if="${especialidades.empty}" class="has-text-centered py-5 has-text-grey">
+				No hay especialidades registradas todavía.
+			</div>
+
+			<div class="table-container" th:unless="${especialidades.empty}">
+				<table class="table is-fullwidth is-hoverable is-striped">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Nombre</th>
+							<th>Descripción</th>
+							<th class="has-text-right">Acciones</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="esp : ${especialidades.content}">
+							<td th:text="${esp.id}">1</td>
+							<td class="has-text-weight-semibold" th:text="${esp.nombre}">Clínica Médica</td>
+							<td th:text="${#strings.isEmpty(esp.descripcion) ? '-' : esp.descripcion}">Descripción</td>
+							<td class="has-text-right">
+								<div class="buttons is-right are-small">
+									<a class="button is-light" th:href="@{/especialidades/editar/{id}(id=${esp.id})}">
+										Editar
+									</a>
+									<form th:action="@{/especialidades/eliminar/{id}(id=${esp.id})}" method="post"
+										onsubmit="return confirm('¿Seguro que deseás eliminar esta especialidad?');">
+										<button type="submit" class="button is-danger is-light">Eliminar</button>
+									</form>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div th:replace="~{layout/paginator :: paginator(${especialidades}, ${baseUrl})}"></div>
+		</div>
+	</section>
+</body>
+</html>

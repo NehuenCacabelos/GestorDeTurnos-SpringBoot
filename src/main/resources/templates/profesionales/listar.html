@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Profesionales', ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<div>
+				<h1 class="title is-4 mb-1">Profesionales</h1>
+				<p class="subtitle is-6 has-text-grey mb-0">Equipo médico y matrículas habilitadas</p>
+			</div>
+			<a class="button is-clinic" th:href="@{/profesionales/nuevo}">+ Nuevo Profesional</a>
+		</div>
+
+		<div class="box">
+			<div th:if="${profesionales.empty}" class="has-text-centered py-5 has-text-grey">
+				No hay profesionales registrados todavía.
+			</div>
+
+			<div class="table-container" th:unless="${profesionales.empty}">
+				<table class="table is-fullwidth is-hoverable is-striped">
+					<thead>
+						<tr>
+							<th>Matrícula</th>
+							<th>Apellido y Nombre</th>
+							<th>Especialidad</th>
+							<th class="has-text-right">Acciones</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="prof : ${profesionales.content}">
+							<td>
+								<span class="tag is-light has-text-weight-semibold" th:text="${prof.matricula}">MN-1234</span>
+							</td>
+							<td class="has-text-weight-semibold"
+								th:text="${prof.apellido + ', ' + prof.nombre}">Pérez, Ana</td>
+							<td th:text="${prof.especialidad != null ? prof.especialidad.nombre : '-'}">Cardiología</td>
+							<td class="has-text-right">
+								<div class="buttons is-right are-small">
+									<a class="button is-light" th:href="@{/profesionales/editar/{id}(id=${prof.id})}">
+										Editar
+									</a>
+									<form th:action="@{/profesionales/eliminar/{id}(id=${prof.id})}" method="post"
+										onsubmit="return confirm('¿Seguro que deseás eliminar este profesional?');">
+										<button type="submit" class="button is-danger is-light">Eliminar</button>
+									</form>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div th:replace="~{layout/paginator :: paginator(${profesionales}, ${baseUrl})}"></div>
+		</div>
+	</section>
+</body>
+</html>

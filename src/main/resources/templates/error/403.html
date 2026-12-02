@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Acceso Denegado', ~{::section})}">
+<body>
+	<section>
+		<div class="box" style="max-width: 600px; margin: 2rem auto;">
+			<h1 class="title is-4 has-text-danger">403 &mdash; Acceso Denegado</h1>
+			<p class="mb-4">No contás con los permisos necesarios para acceder a esta sección.</p>
+			<a class="button is-clinic" th:href="@{/}">Volver al inicio</a>
+		</div>
+	</section>
+</body>
+</html>

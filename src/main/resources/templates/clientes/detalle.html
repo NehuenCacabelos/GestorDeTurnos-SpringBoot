@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Ficha del Cliente', ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<h1 class="title is-4 mb-0">Ficha del Cliente</h1>
+			<div class="buttons">
+				<a class="button is-clinic" th:href="@{/clientes/editar/{id}(id=${cliente.id})}">Editar</a>
+				<a class="button is-light" th:href="@{/clientes}">Volver al listado</a>
+			</div>
+		</div>
+
+		<div class="columns">
+			<div class="column is-4">
+				<div class="box">
+					<div class="mb-4" th:if="${!#strings.isEmpty(cliente.foto)}">
+						<img th:src="@{'/uploads/' + ${cliente.foto}}" alt="Foto del cliente" class="clinic-avatar-lg">
+					</div>
+					<div class="mb-4" th:if="${#strings.isEmpty(cliente.foto)}">
+						<span class="tag is-light is-medium">Sin foto cargada</span>
+					</div>
+
+					<h2 class="title is-5 mb-3" th:text="${cliente.apellido + ', ' + cliente.nombre}">Nombre</h2>
+					<p class="mb-2"><strong>DNI:</strong> <span th:text="${cliente.dni}">-</span></p>
+					<p class="mb-2"><strong>Email:</strong> <span th:text="${cliente.email}">-</span></p>
+					<p class="mb-2"><strong>Teléfono:</strong> <span th:text="${cliente.telefono}">-</span></p>
+					<p class="mb-0 has-text-grey is-size-7">
+						<strong>Alta:</strong>
+						<span th:text="${#temporals.format(cliente.createAt, 'dd/MM/yyyy')}">-</span>
+					</p>
+				</div>
+			</div>
+
+			<div class="column is-8">
+				<div class="box">
+					<div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
+						<h3 class="title is-5 mb-0">Historial de Turnos</h3>
+						<a class="button is-small is-clinic" th:href="@{/turnos/nuevo}">+ Asignar Turno</a>
+					</div>
+
+					<div th:if="${turnos.empty}" class="has-text-grey py-4">
+						Este cliente aún no tiene turnos registrados.
+					</div>
+
+					<div class="table-container" th:unless="${turnos.empty}">
+						<table class="table is-fullwidth is-striped is-hoverable">
+							<thead>
+								<tr>
+									<th>Fecha</th>
+									<th>Hora</th>
+									<th>Profesional</th>
+									<th>Estado</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="t : ${turnos.content}">
+									<td th:text="${#temporals.format(t.fecha, 'dd/MM/yyyy')}">01/01/2026</td>
+									<td th:text="${#temporals.format(t.hora, 'HH:mm')}">09:00</td>
+									<td th:text="${t.profesional != null ? t.profesional.apellido + ', ' + t.profesional.nombre : '-'}">Profesional</td>
+									<td>
+										<span class="tag"
+											th:classappend="${t.estado.name() == 'PENDIENTE'} ? 'is-warning is-light' : (${t.estado.name() == 'ATENDIDO'} ? 'is-success is-light' : 'is-danger is-light')"
+											th:text="${t.estado}">PENDIENTE</span>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div th:replace="~{layout/paginator :: paginator(${turnos}, ${baseUrl})}"></div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

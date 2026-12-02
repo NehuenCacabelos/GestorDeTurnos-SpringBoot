@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/base :: layout('Inicio', ~{::section})}">
+<body>
+	<section>
+		<div class="clinic-header is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap"
+			style="gap: 1rem;">
+			<div>
+				<h1 class="title is-4 mb-1">Panel General del Consultorio</h1>
+				<p class="subtitle is-6 has-text-grey mb-0">
+					Administración de turnos, pacientes, profesionales y especialidades
+				</p>
+			</div>
+			<a class="button is-clinic" th:href="@{/turnos/nuevo}">+ Nuevo Turno</a>
+		</div>
+
+		<div class="columns is-multiline">
+			<div class="column is-12-mobile is-6-tablet is-3-desktop">
+				<div class="box clinic-stat-card">
+					<div>
+						<p class="is-size-7 has-text-weight-semibold has-text-grey is-uppercase mb-2">
+							Turnos Pendientes
+						</p>
+						<p class="clinic-stat-number mb-3" th:text="${totalTurnosPendientes}">0</p>
+					</div>
+					<a class="button is-small is-light is-fullwidth" th:href="@{/turnos}">Ver agenda</a>
+				</div>
+			</div>
+
+			<div class="column is-12-mobile is-6-tablet is-3-desktop">
+				<div class="box clinic-stat-card">
+					<div>
+						<p class="is-size-7 has-text-weight-semibold has-text-grey is-uppercase mb-2">
+							Clientes Registrados
+						</p>
+						<p class="clinic-stat-number mb-3" th:text="${totalClientes}">0</p>
+					</div>
+					<a class="button is-small is-light is-fullwidth" th:href="@{/clientes}">Gestionar clientes</a>
+				</div>
+			</div>
+
+			<div class="column is-12-mobile is-6-tablet is-3-desktop">
+				<div class="box clinic-stat-card">
+					<div>
+						<p class="is-size-7 has-text-weight-semibold has-text-grey is-uppercase mb-2">
+							Profesionales
+						</p>
+						<p class="clinic-stat-number mb-3" th:text="${totalProfesionales}">0</p>
+					</div>
+					<a class="button is-small is-light is-fullwidth" th:href="@{/profesionales}">Ver profesionales</a>
+				</div>
+			</div>
+
+			<div class="column is-12-mobile is-6-tablet is-3-desktop">
+				<div class="box clinic-stat-card">
+					<div>
+						<p class="is-size-7 has-text-weight-semibold has-text-grey is-uppercase mb-2">
+							Especialidades
+						</p>
+						<p class="clinic-stat-number mb-3" th:text="${totalEspecialidades}">0</p>
+					</div>
+					<a class="button is-small is-light is-fullwidth" th:href="@{/especialidades}">Ver especialidades</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="box mt-4">
+			<h2 class="title is-5 mb-3">Accesos rápidos</h2>
+			<div class="buttons">
+				<a class="button is-clinic" th:href="@{/turnos/nuevo}">Asignar turno</a>
+				<a class="button is-light" th:href="@{/clientes/nuevo}">Registrar cliente</a>
+				<a class="button is-light" th:href="@{/profesionales/nuevo}">Registrar profesional</a>
+				<a class="button is-light" th:href="@{/especialidades/nuevo}">Nueva especialidad</a>
+			</div>
+		</div>
+	</section>
+</body>
+</html>
